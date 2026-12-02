@@ -9,6 +9,40 @@ updates:
         dependency-type: development
     open-pull-requests-limit: 5
 
+  - package-ecosystem: npm
+    directory: /bench
+    schedule:
+      interval: monthly
+    groups:
+      bench-dependencies:
+        patterns:
+          - "*"
+    # The committed results were measured with these versions, so update them by hand when running the benchmarks again.
+    # Listing update-types keeps security updates enabled.
+    ignore:
+      - dependency-name: "@types/humps"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "@types/lodash-es"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "camelcase-keys"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "case-anything"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "caseparser-5.1.0"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "change-case"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "es-toolkit"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "esbuild"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "humps"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "lodash-es"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "snakecase-keys"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

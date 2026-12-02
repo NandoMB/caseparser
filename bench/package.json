@@ -25,6 +25,6 @@
     "lodash-es": "4.18.1",
     "snakecase-keys": "9.0.2",
     "typescript": "7.0.2",
-    "vitest": "5.0.1"
+    "vitest": "5.1.2"
   }
 }
