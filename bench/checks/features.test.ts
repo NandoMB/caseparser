@@ -110,7 +110,7 @@ function dependencies(name: string, dir = nodeModules, seen = new Set<string>())
 const version = (library: Library) =>
   library.packages.length
     ? library.packages.map((name) => JSON.parse(readFileSync(join(nodeModules, name, 'package.json'), 'utf8')).version).join(', ')
-    : `${JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'package.json'), 'utf8')).version} + current source`;
+    : 'current source';
 
 describe('features', () => {
   test.each(libraries.flatMap((library) => Object.entries(library.keys).map(([target, convert]) => [library.name, target, convert] as const)))(

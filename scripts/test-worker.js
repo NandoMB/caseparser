@@ -1,5 +1,5 @@
 // Runs examples/cloudflare-worker on workerd with the packed package, and compares its response with Node.js
-import { execSync, spawn } from 'node:child_process';
+import { execFileSync, execSync, spawn } from 'node:child_process';
 import { mkdtempSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -11,9 +11,9 @@ const dir = join(root, 'examples/cloudflare-worker');
 
 execSync('pnpm run build', { cwd: root, stdio: 'inherit' });
 const tmp = mkdtempSync(join(tmpdir(), 'caseparser-worker-'));
-execSync(`pnpm pack --pack-destination ${tmp}`, { cwd: root, stdio: 'ignore' });
+execFileSync('pnpm', ['pack', '--pack-destination', tmp], { cwd: root, stdio: 'ignore' });
 const tarball = join(tmp, readdirSync(tmp).find((file) => file.endsWith('.tgz')));
-execSync(`npm install --no-save --no-package-lock --no-audit --no-fund ${tarball}`, { cwd: dir, stdio: 'inherit' });
+execFileSync('npm', ['install', '--no-save', '--no-package-lock', '--no-audit', '--no-fund', tarball], { cwd: dir, stdio: 'inherit' });
 
 const { conversions } = await import(join(dir, 'src/conversions.js'));
 const expected = JSON.parse(JSON.stringify(conversions(await import(join(root, 'dist/index.js')))));
